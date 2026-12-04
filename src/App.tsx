@@ -9,8 +9,9 @@ import {
 } from './utils/proposalEngine';
 import { ActiveView, Header } from './components/Header';
 import { HeroSection } from './components/HeroSection';
+import { HomeShowcaseSection } from './components/HomeShowcaseSection';
 import { ExperienceComposerSection } from './components/ExperienceComposerSection';
-import { ExpertiseSection } from './components/ExpertiseSection';
+import { AgencyServicesSection } from './components/AgencyServicesSection';
 import { ContactSection } from './components/ContactSection';
 import { ConciergeCallbackModal } from './components/ConciergeCallbackModal';
 import { Footer } from './components/Footer';
@@ -19,13 +20,16 @@ export default function App() {
   const [language, setLanguage] = useState<Language>('fr');
   const [activeView, setActiveView] = useState<ActiveView>('home');
 
+  const defaultCategory =
+    EXPERIENCE_CATEGORIES.find((c) => c.id === 'stays') ?? EXPERIENCE_CATEGORIES[0];
+
   const [composerInput, setComposerInput] = useState<ComposerInput>({
-    categoryId: null,
+    categoryId: defaultCategory.id,
     preferredDate: '',
     endDate: '',
     useDateRange: false,
     guestsRaw: '2',
-    durationId: '',
+    durationId: defaultCategory.durations[0].id,
     selectedAddOnIds: [],
     preferences: '',
   });
@@ -44,8 +48,8 @@ export default function App() {
     document.documentElement.lang = language;
     document.title =
       language === 'fr'
-        ? 'THE ART OF ORCHESTRATION · Conciergerie Privée & Art de Vivre — Monaco'
-        : 'THE ART OF ORCHESTRATION · Private Concierge & Lifestyle — Monaco';
+        ? 'THE ART OF ORCHESTRATION · Conciergerie Privée — Monaco'
+        : 'THE ART OF ORCHESTRATION · Private Concierge — Monaco';
   }, [language]);
 
   const composedProposal = useMemo<ComposedProposal | null>(() => {
@@ -71,22 +75,17 @@ export default function App() {
     }
   };
 
+  const handleOpenAgency = () => {
+    setActiveView('agency');
+    window.scrollTo(0, 0);
+  };
+
   const handleOpenComposer = () => {
     setActiveView('composer');
     window.scrollTo(0, 0);
   };
 
-  const handleGenerateProposal = (): boolean => {
-    const generated = composeExperienceProposal(composerInput, language);
-    if (!generated) {
-      setIsProposalActive(false);
-      return false;
-    }
-    setIsProposalActive(true);
-    return true;
-  };
-
-  const handleExploreExpertiseCategory = (categoryId: CategoryId) => {
+  const handleSelectHomeExperience = (categoryId: CategoryId) => {
     const category = EXPERIENCE_CATEGORIES.find((c) => c.id === categoryId);
     if (!category) return;
 
@@ -102,6 +101,16 @@ export default function App() {
 
     setActiveView('composer');
     window.scrollTo(0, 0);
+  };
+
+  const handleGenerateProposal = (): boolean => {
+    const generated = composeExperienceProposal(composerInput, language);
+    if (!generated) {
+      setIsProposalActive(false);
+      return false;
+    }
+    setIsProposalActive(true);
+    return true;
   };
 
   const handleOpenDirectCallback = () => {
@@ -132,7 +141,13 @@ export default function App() {
     <MotionConfig reducedMotion="user">
       <div className="min-h-screen bg-[#FAF8F4] text-[#18181B]">
         <a
-          href={activeView === 'home' ? '#expertise' : '#composer-stage'}
+          href={
+            activeView === 'home'
+              ? '#experiences'
+              : activeView === 'agency'
+                ? '#agency-page'
+                : '#composer-stage'
+          }
           className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:rounded-md focus:bg-[#18181B] focus:px-4 focus:py-2 focus:text-xs focus:font-semibold focus:text-[#FAF8F4]"
         >
           {TRANSLATIONS[language].skipLink}
@@ -141,24 +156,25 @@ export default function App() {
         <Header
           language={language}
           activeView={activeView}
+          onChangeLanguage={setLanguage}
           onNavigateHome={handleNavigateHome}
+          onOpenAgency={handleOpenAgency}
           onOpenComposer={handleOpenComposer}
           onOpenContactModal={handleOpenDirectCallback}
         />
 
         <main>
-          {activeView === 'home' ? (
+          {activeView === 'home' && (
             <>
               <HeroSection
                 language={language}
-                onChangeLanguage={setLanguage}
-                onDiscoverClick={() => scrollToSection('expertise')}
-                onCreateExperienceClick={handleOpenComposer}
+                onDiscoverClick={handleOpenAgency}
+                onExploreStaysClick={() => scrollToSection('experiences')}
               />
 
-              <ExpertiseSection
+              <HomeShowcaseSection
                 language={language}
-                onExploreCategory={handleExploreExpertiseCategory}
+                onSelectExperience={handleSelectHomeExperience}
               />
 
               <ContactSection
@@ -166,12 +182,22 @@ export default function App() {
                 onOpenCallbackModal={handleOpenDirectCallback}
               />
             </>
-          ) : (
+          )}
+
+          {activeView === 'agency' && (
+            <AgencyServicesSection
+              language={language}
+              onBackToHome={() => handleNavigateHome()}
+              onOpenComposer={handleOpenComposer}
+              onOpenCallbackModal={handleOpenDirectCallback}
+            />
+          )}
+
+          {activeView === 'composer' && (
             <ExperienceComposerSection
               language={language}
               input={composerInput}
               proposal={composedProposal}
-              onChangeLanguage={setLanguage}
               onBackToHome={() => handleNavigateHome()}
               onChangeInput={setComposerInput}
               onGenerateProposal={handleGenerateProposal}
@@ -183,10 +209,9 @@ export default function App() {
 
         <Footer
           language={language}
-          onChangeLanguage={setLanguage}
           onNavigateHome={handleNavigateHome}
+          onOpenAgency={handleOpenAgency}
           onOpenComposer={handleOpenComposer}
-          onOpenContactModal={handleOpenDirectCallback}
         />
 
         <ConciergeCallbackModal

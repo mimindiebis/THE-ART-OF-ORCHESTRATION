@@ -198,12 +198,55 @@ export function validateComposerInput(
   };
 }
 
-function formatEur(amount: number, language: Language): string {
+export interface LiveBudgetPreview {
+  baseEstimate: string;
+  addOnsEstimate: string;
+  totalEstimate: string;
+  addOnsCount: number;
+  durationShort: string;
+  guests: number;
+}
+
+export function formatEur(amount: number, language: Language): string {
   return new Intl.NumberFormat(language === 'fr' ? 'fr-FR' : 'en-US', {
     style: 'currency',
     currency: 'EUR',
     maximumFractionDigits: 0,
   }).format(Math.round(amount / 100) * 100);
+}
+
+export function computeLiveBudgetPreview(
+  input: ComposerInput,
+  language: Language
+): LiveBudgetPreview | null {
+  const category = EXPERIENCE_CATEGORIES.find((c) => c.id === input.categoryId);
+  if (!category) return null;
+
+  const duration =
+    category.durations.find((d) => d.id === input.durationId) ?? category.durations[0];
+  const parsed = Number(input.guestsRaw.trim());
+  const guests =
+    !Number.isNaN(parsed) && Number.isInteger(parsed) && parsed >= 1 && parsed <= 30 ? parsed : 2;
+
+  const selectedAddOns = category.additionalServices.filter((service) =>
+    input.selectedAddOnIds.includes(service.id)
+  );
+  const addOnsTotal = selectedAddOns.reduce((sum, s) => sum + s.budgetIncrementEur, 0);
+
+  const guestScale = guests <= 2 ? 1.0 : guests <= 6 ? 1.25 : guests <= 12 ? 1.65 : 2.15;
+  const baseMin = category.baseBudgetEur * duration.multiplier * guestScale;
+  const baseMax = baseMin * 1.28;
+  const totalMin = baseMin + addOnsTotal;
+  const totalMax = baseMax + addOnsTotal * 1.15;
+
+  return {
+    baseEstimate: `${formatEur(baseMin, language)} — ${formatEur(baseMax, language)}`,
+    addOnsEstimate: `+${formatEur(addOnsTotal, language)}`,
+    totalEstimate: `${formatEur(totalMin, language)} — ${formatEur(totalMax, language)}`,
+    addOnsCount: selectedAddOns.length,
+    durationShort: duration.shortLabel[language],
+    guests,
+  };
 }
 
 export function composeExperienceProposal(

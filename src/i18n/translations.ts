@@ -4,7 +4,7 @@ export interface SiteTranslations {
   skipLink: string;
   nav: {
     home: string;
-    expertise: string;
+    services: string;
     compose: string;
     contact: string;
     cta: string;
@@ -71,13 +71,39 @@ export interface SiteTranslations {
     programTitle: string;
     modifyButton: string;
     contactButton: string;
+    bookingEstimateLabel: string;
+    bookingCheckInLabel: string;
+    bookingCheckOutLabel: string;
+    bookingAddEndDate: string;
+    bookingGuestsLabel: string;
+    bookingDurationLabel: string;
+    bookingPreferencesLabel: string;
+    bookingAddOnsBreakdown: string;
+    bookingTotalLabel: string;
+    bookingDisclaimer: string;
   };
-  expertise: {
+  showcase: {
     kickerLeft: string;
     kickerRight: string;
     title: string;
     intro: string;
     cardCta: string;
+  };
+  agency: {
+    backToHome: string;
+    kickerLeft: string;
+    kickerRight: string;
+    title: string;
+    leadParagraph: string;
+    secondParagraph: string;
+    composerCta: string;
+    callbackCta: string;
+    servicesLabel: string;
+    services: {
+      index: string;
+      title: string;
+      description: string;
+    }[];
   };
   contact: {
     kickerLeft: string;
@@ -92,6 +118,7 @@ export interface SiteTranslations {
     fullNameLabel: string;
     fullNamePlaceholder: string;
     phoneLabel: string;
+    phoneLabelRequired: string;
     phonePlaceholder: string;
     emailLabel: string;
     emailPlaceholder: string;
@@ -117,6 +144,8 @@ export interface SiteTranslations {
       fullNameRequired: string;
       emailRequired: string;
       emailInvalid: string;
+      phoneRequiredForPhone: string;
+      phoneRequiredForWhatsapp: string;
       phoneInvalid: string;
     };
     inquiryPrefillBody: (params: {
@@ -134,7 +163,7 @@ export interface SiteTranslations {
     location: string;
     demoDesk: string;
     homeLink: string;
-    expertiseLink: string;
+    servicesLink: string;
     composeLink: string;
     contactLink: string;
     legalNotice: string;
@@ -144,21 +173,21 @@ export interface SiteTranslations {
 
 export const TRANSLATIONS: Record<Language, SiteTranslations> = {
   fr: {
-    skipLink: 'Aller directement à nos savoir-faire',
+    skipLink: 'Aller directement aux services de l’agence',
     nav: {
       home: 'Accueil',
-      expertise: 'Savoir-faire',
+      services: 'L’Agence',
       compose: 'Composer',
       contact: 'Contact',
-      cta: 'Composer votre expérience',
+      cta: 'Parler à un concierge',
     },
     hero: {
-      kickerRight: 'Conciergerie Privée & Art de Vivre — Monaco',
+      kickerRight: 'Conciergerie Privée — Monaco',
       headline: 'L’art de rendre chaque instant sans effort.',
       intro:
-        'Une approche lumineuse et confidentielle de l’art de vivre d’exception. De Monaco au reste du monde, chaque détail est orchestré avec simplicité.',
-      primaryCta: 'Composer votre expérience',
-      secondaryCta: 'Découvrir nos savoir-faire',
+        'Une approche lumineuse et confidentielle de l’art de vivre. De Monaco au reste du monde, chaque détail s’efface au profit de votre sérénité.',
+      primaryCta: 'Explorer nos univers',
+      secondaryCta: 'Découvrir l’agence',
       languageLabel: 'Langue du site',
       pauseVideo: 'Mettre la vidéo en pause',
       playVideo: 'Lire la vidéo',
@@ -221,14 +250,63 @@ export const TRANSLATIONS: Record<Language, SiteTranslations> = {
       programTitle: 'Programme orchestré',
       modifyButton: 'Modifier les critères',
       contactButton: 'Être recontacté par un concierge',
+      bookingEstimateLabel: 'Estimation indicative',
+      bookingCheckInLabel: 'Date',
+      bookingCheckOutLabel: 'Fin (facultatif)',
+      bookingAddEndDate: 'Ajouter une fin',
+      bookingGuestsLabel: 'Convives',
+      bookingDurationLabel: 'Durée',
+      bookingPreferencesLabel: 'Vos envies particulières',
+      bookingAddOnsBreakdown: 'Options à la carte',
+      bookingTotalLabel: 'Estimation totale',
+      bookingDisclaimer: 'Proposition instantanée à titre indicatif, sans engagement.',
     },
-    expertise: {
-      kickerLeft: '01 · Nos savoir-faire',
-      kickerRight: 'Six Domaines',
-      title: 'Un monde de possibilités.',
+    showcase: {
+      kickerLeft: 'Monaco & Côte d’Azur',
+      kickerRight: 'Collection privée',
+      title: 'Séjours & expériences d’exception.',
       intro:
-        'Six disciplines orchestrées avec discrétion — sélectionnez un univers pour le composer sur mesure.',
-      cardCta: 'Composer dans cet univers',
+        'Cliquez sur un univers pour lancer son aperçu vidéo et personnaliser votre séjour.',
+      cardCta: 'Découvrir',
+    },
+    agency: {
+      backToHome: 'Retour à l’accueil',
+      kickerLeft: 'L’Agence · Monaco',
+      kickerRight: 'Nos Services',
+      title: 'Une conciergerie privée pensée pour vous simplifier la vie.',
+      leadParagraph:
+        'Implantée à Monaco, THE ART OF ORCHESTRATION accompagne une clientèle internationale dans l’organisation complète de ses déplacements, séjours et moments privilégiés, avec une discrétion absolue.',
+      secondParagraph:
+        'Plutôt que de multiplier les interlocuteurs, vous disposez d’un concierge attitré qui coordonne chaque détail, anticipe vos préférences et adapte votre programme en temps réel au moindre imprévu.',
+      composerCta: 'Composer une expérience',
+      callbackCta: 'Parler à un concierge',
+      servicesLabel: 'Ce que notre agence orchestre pour vous',
+      services: [
+        {
+          index: '01',
+          title: 'Mobilité & Arrivées fluides',
+          description:
+            'Coordination d’aviation privée, liaisons en hélicoptère, berlines avec chauffeur et prise en charge des bagages de porte à porte sans attente.',
+        },
+        {
+          index: '02',
+          title: 'Séjours, Yachting & Intendance',
+          description:
+            'Sélection de villas confidentielles, suites de prestige et yachts privés, avec préparation sur mesure et personnel discret avant votre arrivée.',
+        },
+        {
+          index: '03',
+          title: 'Tables, Culture & Accès privés',
+          description:
+            'Tables gastronomiques réservées à la dernière minute, chefs à demeure, loges panoramiques et soirées privées façonnées à votre image.',
+        },
+        {
+          index: '04',
+          title: 'Accompagnement & Réactivité 24/7',
+          description:
+            'Un interlocuteur unique disponible à chaque instant pour ajuster vos horaires, répondre à une envie spontanée et veiller à votre tranquillité.',
+        },
+      ],
     },
     contact: {
       kickerLeft: '02 · Contact privé',
@@ -246,6 +324,7 @@ export const TRANSLATIONS: Record<Language, SiteTranslations> = {
       fullNameLabel: 'Nom complet',
       fullNamePlaceholder: 'Alexandre de Valois',
       phoneLabel: 'Téléphone (facultatif)',
+      phoneLabelRequired: 'Numéro de téléphone',
       phonePlaceholder: '+377 99 00 00 00',
       emailLabel: 'Adresse e-mail',
       emailPlaceholder: 'nom@domaine.com',
@@ -272,6 +351,10 @@ export const TRANSLATIONS: Record<Language, SiteTranslations> = {
         fullNameRequired: 'Veuillez saisir votre nom complet.',
         emailRequired: 'Veuillez indiquer votre adresse e-mail.',
         emailInvalid: 'Veuillez saisir une adresse e-mail valide.',
+        phoneRequiredForPhone:
+          'Veuillez saisir votre numéro de téléphone pour être recontacté par téléphone.',
+        phoneRequiredForWhatsapp:
+          'Veuillez saisir votre numéro de téléphone pour être contacté sur WhatsApp.',
         phoneInvalid: 'Veuillez saisir un numéro de téléphone valide.',
       },
       inquiryPrefillBody: ({
@@ -297,7 +380,7 @@ export const TRANSLATIONS: Record<Language, SiteTranslations> = {
       demoDesk:
         'Bureau de démonstration : concierge@artoforchestration.example · +377 99 00 00 00 (Fictif)',
       homeLink: 'Accueil',
-      expertiseLink: 'Savoir-faire',
+      servicesLink: 'L’Agence',
       composeLink: 'Composer',
       contactLink: 'Contact',
       legalNotice:
@@ -306,21 +389,21 @@ export const TRANSLATIONS: Record<Language, SiteTranslations> = {
     },
   },
   en: {
-    skipLink: 'Skip to our expertise',
+    skipLink: 'Skip to agency services',
     nav: {
       home: 'Home',
-      expertise: 'Expertise',
+      services: 'The Agency',
       compose: 'Compose',
       contact: 'Contact',
-      cta: 'Compose Your Experience',
+      cta: 'Speak with a Concierge',
     },
     hero: {
-      kickerRight: 'Private Concierge & Lifestyle — Monaco',
+      kickerRight: 'Private Concierge — Monaco',
       headline: 'The art of making everything effortless.',
       intro:
-        'A luminous, private approach to exceptional living. From Monaco to the world, every detail is thoughtfully orchestrated to simplify your life.',
-      primaryCta: 'Compose Your Experience',
-      secondaryCta: 'Discover Our Expertise',
+        'A luminous, private approach to exceptional living. From Monaco to the world, every logistical nuance dissolves into calm simplicity.',
+      primaryCta: 'Explore Our Worlds',
+      secondaryCta: 'Discover the Agency',
       languageLabel: 'Site language',
       pauseVideo: 'Pause background video',
       playVideo: 'Play background video',
@@ -382,14 +465,63 @@ export const TRANSLATIONS: Record<Language, SiteTranslations> = {
       programTitle: 'Orchestrated Program',
       modifyButton: 'Modify Criteria',
       contactButton: 'Request a Concierge Callback',
+      bookingEstimateLabel: 'Indicative estimate',
+      bookingCheckInLabel: 'Date',
+      bookingCheckOutLabel: 'End (optional)',
+      bookingAddEndDate: 'Add end date',
+      bookingGuestsLabel: 'Guests',
+      bookingDurationLabel: 'Duration',
+      bookingPreferencesLabel: 'Special requests',
+      bookingAddOnsBreakdown: 'Bespoke add-ons',
+      bookingTotalLabel: 'Estimated total',
+      bookingDisclaimer: 'Instant illustrative orchestration — no live reservation charged.',
     },
-    expertise: {
-      kickerLeft: '01 · Our Expertise',
-      kickerRight: 'Six Disciplines',
-      title: 'A World of Possibilities.',
+    showcase: {
+      kickerLeft: 'Monaco & French Riviera',
+      kickerRight: 'Private Collection',
+      title: 'Signature stays & curated experiences.',
       intro:
-        'Six domains orchestrated discreetly — choose any universe to open the bespoke composer.',
-      cardCta: 'Compose in this domain',
+        'Select any stay to preview its atmosphere in motion and tailor your itinerary.',
+      cardCta: 'Explore',
+    },
+    agency: {
+      backToHome: 'Back to Home',
+      kickerLeft: 'The Agency · Monaco',
+      kickerRight: 'Our Services',
+      title: 'A private concierge house built to make life effortless.',
+      leadParagraph:
+        'Rooted in the Principality of Monaco, THE ART OF ORCHESTRATION assists an international clientele with the complete coordination of travels, private stays, and bespoke moments in total confidentiality.',
+      secondParagraph:
+        'Rather than managing multiple contacts, you rely on a single dedicated concierge who anticipates your preferences, handles every logistical nuance, and adapts your schedule in real time whenever plans shift.',
+      composerCta: 'Compose an Experience',
+      callbackCta: 'Speak with a Concierge',
+      servicesLabel: 'What our agency orchestrates for you',
+      services: [
+        {
+          index: '01',
+          title: 'Seamless Travel & Arrivals',
+          description:
+            'Private aviation coordination, coastal helicopter links, chauffeured vehicles, and door-to-door luggage care with zero waiting.',
+        },
+        {
+          index: '02',
+          title: 'Private Stays, Yachting & Care',
+          description:
+            'Curated cliffside villas, palace suites, and private motor yachts prepared ahead of arrival with discreet household support.',
+        },
+        {
+          index: '03',
+          title: 'Dining, Culture & VIP Access',
+          description:
+            'Sought-after Michelin tables, private residence chefs, privileged event hospitality, and cultural evenings shaped to your taste.',
+        },
+        {
+          index: '04',
+          title: 'Dedicated 24/7 Liaison',
+          description:
+            'A single attentive point of contact available around the clock to adjust timings, arrange spontaneous requests, and protect your peace of mind.',
+        },
+      ],
     },
     contact: {
       kickerLeft: '02 · Private Contact',
@@ -407,6 +539,7 @@ export const TRANSLATIONS: Record<Language, SiteTranslations> = {
       fullNameLabel: 'Full Name',
       fullNamePlaceholder: 'Alexander Sterling',
       phoneLabel: 'Phone (optional)',
+      phoneLabelRequired: 'Phone Number',
       phonePlaceholder: '+377 99 00 00 00',
       emailLabel: 'Email Address',
       emailPlaceholder: 'name@domain.com',
@@ -433,6 +566,10 @@ export const TRANSLATIONS: Record<Language, SiteTranslations> = {
         fullNameRequired: 'Please enter your full name.',
         emailRequired: 'Please provide your email address.',
         emailInvalid: 'Please enter a valid email address.',
+        phoneRequiredForPhone:
+          'Please enter your phone number for a telephone callback.',
+        phoneRequiredForWhatsapp:
+          'Please enter your phone number to be reached on WhatsApp.',
         phoneInvalid: 'Please enter a valid phone number.',
       },
       inquiryPrefillBody: ({
@@ -458,7 +595,7 @@ export const TRANSLATIONS: Record<Language, SiteTranslations> = {
       demoDesk:
         'Demonstration Desk: concierge@artoforchestration.example · +377 99 00 00 00 (Fictitious)',
       homeLink: 'Home',
-      expertiseLink: 'Expertise',
+      servicesLink: 'The Agency',
       composeLink: 'Compose',
       contactLink: 'Contact',
       legalNotice:

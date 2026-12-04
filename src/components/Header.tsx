@@ -3,12 +3,14 @@ import { AnimatePresence, motion } from 'motion/react';
 import { Menu, X } from 'lucide-react';
 import { Language, TRANSLATIONS } from '../i18n/translations';
 
-export type ActiveView = 'home' | 'composer';
+export type ActiveView = 'home' | 'agency' | 'composer';
 
 interface HeaderProps {
   language: Language;
   activeView: ActiveView;
+  onChangeLanguage: (lang: Language) => void;
   onNavigateHome: (sectionId?: string) => void;
+  onOpenAgency: () => void;
   onOpenComposer: () => void;
   onOpenContactModal: () => void;
 }
@@ -16,7 +18,9 @@ interface HeaderProps {
 export function Header({
   language,
   activeView,
+  onChangeLanguage,
   onNavigateHome,
+  onOpenAgency,
   onOpenComposer,
   onOpenContactModal,
 }: HeaderProps) {
@@ -29,17 +33,17 @@ export function Header({
   };
 
   return (
-    <header className="sticky top-0 z-40 border-b border-[#E6E1D8] bg-[#FAF8F4]/95 backdrop-blur-md">
-      <div className="mx-auto flex h-16 max-w-[1240px] items-center justify-between gap-4 px-4 sm:px-6 lg:px-10">
-        {/* Brand Wordmark */}
+    <header className="sticky top-0 z-40 border-b border-[#ECE7DF] bg-[#FAF8F4]/92 backdrop-blur-md">
+      <div className="mx-auto flex h-16 max-w-[1240px] items-center justify-between gap-6 px-4 sm:px-6 lg:px-10">
+        {/* Zone 1: Brand Wordmark */}
         <button
           type="button"
           onClick={() => handleMobileAction(() => onNavigateHome())}
-          className="inline-flex min-w-0 items-center gap-2 font-serif text-xs font-medium tracking-[0.08em] uppercase text-[#18181B] transition-colors duration-200 hover:text-[#8A6B3F] sm:text-sm lg:text-base cursor-pointer"
+          className="inline-flex min-w-0 items-center gap-2 font-serif text-xs font-medium tracking-[0.08em] uppercase text-[#18181B] transition-colors duration-200 hover:text-[#8A6B3F] sm:text-sm lg:text-base whitespace-nowrap shrink-0 cursor-pointer"
         >
           <svg
-            width="17"
-            height="17"
+            width="16"
+            height="16"
             viewBox="0 0 24 24"
             fill="none"
             aria-hidden="true"
@@ -51,16 +55,18 @@ export function Header({
           <span className="truncate">THE ART OF ORCHESTRATION</span>
         </button>
 
-        {/* Desktop Navigation (lg+) */}
+        {/* Zone 2: Clean Single-Line Navigation (no duplicates) */}
         <nav
           aria-label={language === 'fr' ? 'Navigation principale' : 'Primary navigation'}
-          className="hidden items-center gap-6 lg:flex xl:gap-8"
+          className="hidden items-center gap-7 lg:flex"
         >
           <button
             type="button"
             onClick={() => onNavigateHome()}
-            className={`text-sm font-medium transition-colors duration-200 whitespace-nowrap shrink-0 cursor-pointer ${
-              activeView === 'home' ? 'text-[#18181B]' : 'text-[#57534E] hover:text-[#18181B]'
+            className={`relative py-1 text-sm font-medium transition-colors duration-200 whitespace-nowrap shrink-0 cursor-pointer ${
+              activeView === 'home'
+                ? 'text-[#18181B] after:absolute after:right-0 after:bottom-0 after:left-0 after:h-[1.5px] after:bg-[#8A6B3F]'
+                : 'text-[#57534E] hover:text-[#18181B]'
             }`}
           >
             {t.home}
@@ -68,37 +74,58 @@ export function Header({
 
           <button
             type="button"
-            onClick={() => onNavigateHome('expertise')}
-            className="text-sm font-medium text-[#57534E] transition-colors duration-200 hover:text-[#18181B] whitespace-nowrap shrink-0 cursor-pointer"
+            onClick={onOpenAgency}
+            className={`relative py-1 text-sm font-medium transition-colors duration-200 whitespace-nowrap shrink-0 cursor-pointer ${
+              activeView === 'agency'
+                ? 'text-[#18181B] after:absolute after:right-0 after:bottom-0 after:left-0 after:h-[1.5px] after:bg-[#8A6B3F]'
+                : 'text-[#57534E] hover:text-[#18181B]'
+            }`}
           >
-            {t.expertise}
+            {t.services}
           </button>
 
           <button
             type="button"
             onClick={onOpenComposer}
-            className={`text-sm font-medium transition-colors duration-200 whitespace-nowrap shrink-0 cursor-pointer ${
-              activeView === 'composer' ? 'text-[#8A6B3F]' : 'text-[#57534E] hover:text-[#18181B]'
+            className={`relative py-1 text-sm font-medium transition-colors duration-200 whitespace-nowrap shrink-0 cursor-pointer ${
+              activeView === 'composer'
+                ? 'text-[#18181B] after:absolute after:right-0 after:bottom-0 after:left-0 after:h-[1.5px] after:bg-[#8A6B3F]'
+                : 'text-[#57534E] hover:text-[#18181B]'
             }`}
           >
             {t.compose}
           </button>
+        </nav>
+
+        {/* Zone 3: Single FR/EN Switch + Primary Concierge CTA */}
+        <div className="flex items-center gap-3 shrink-0">
+          <div
+            role="group"
+            aria-label={TRANSLATIONS[language].hero.languageLabel}
+            className="inline-flex items-center rounded-lg border border-[#E6E1D8] bg-white p-0.5"
+          >
+            {(['fr', 'en'] as const).map((langOption) => {
+              const active = language === langOption;
+              return (
+                <button
+                  key={langOption}
+                  type="button"
+                  aria-pressed={active}
+                  onClick={() => onChangeLanguage(langOption)}
+                  className={`min-h-[28px] rounded-md px-2 py-1 text-[11px] font-semibold uppercase transition-colors cursor-pointer ${
+                    active ? 'bg-[#18181B] text-[#FAF8F4]' : 'text-[#57534E] hover:text-[#18181B]'
+                  }`}
+                >
+                  {langOption.toUpperCase()}
+                </button>
+              );
+            })}
+          </div>
 
           <button
             type="button"
             onClick={onOpenContactModal}
-            className="text-sm font-medium text-[#57534E] transition-colors duration-200 hover:text-[#18181B] whitespace-nowrap shrink-0 cursor-pointer"
-          >
-            {t.contact}
-          </button>
-        </nav>
-
-        {/* Desktop Primary CTA & Mobile Menu Toggle */}
-        <div className="flex items-center gap-2.5 shrink-0">
-          <button
-            type="button"
-            onClick={onOpenComposer}
-            className="hidden min-h-[40px] rounded-md bg-[#18181B] px-4 py-2 text-xs font-medium tracking-[0.02em] text-[#FAF8F4] transition-colors duration-200 hover:bg-[#8A6B3F] whitespace-nowrap sm:inline-flex sm:items-center cursor-pointer"
+            className="hidden min-h-[38px] rounded-lg bg-[#18181B] px-4 py-2 text-xs font-medium text-[#FAF8F4] transition-colors duration-200 hover:bg-[#8A6B3F] whitespace-nowrap sm:inline-flex sm:items-center cursor-pointer"
           >
             {t.cta}
           </button>
@@ -108,7 +135,7 @@ export function Header({
             onClick={() => setMobileMenuOpen((prev) => !prev)}
             aria-expanded={mobileMenuOpen}
             aria-label={language === 'fr' ? 'Ouvrir le menu' : 'Toggle menu'}
-            className="inline-flex h-10 w-10 items-center justify-center rounded-md border border-[#E4DFD5] bg-white text-[#18181B] transition-colors hover:border-[#8A6B3F] lg:hidden cursor-pointer"
+            className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-[#E4DFD5] bg-white text-[#18181B] transition-colors hover:border-[#8A6B3F] lg:hidden cursor-pointer"
           >
             {mobileMenuOpen ? (
               <X className="h-4 w-4" aria-hidden="true" />
@@ -147,10 +174,14 @@ export function Header({
 
               <button
                 type="button"
-                onClick={() => handleMobileAction(() => onNavigateHome('expertise'))}
-                className="min-h-[44px] rounded-lg px-3 py-2 text-left text-sm font-medium text-[#57534E] transition-colors hover:bg-white hover:text-[#18181B] cursor-pointer"
+                onClick={() => handleMobileAction(onOpenAgency)}
+                className={`min-h-[44px] rounded-lg px-3 py-2 text-left text-sm font-medium transition-colors cursor-pointer ${
+                  activeView === 'agency'
+                    ? 'bg-white text-[#8A6B3F]'
+                    : 'text-[#57534E] hover:bg-white hover:text-[#18181B]'
+                }`}
               >
-                {t.expertise}
+                {t.services}
               </button>
 
               <button
@@ -165,19 +196,11 @@ export function Header({
                 {t.compose}
               </button>
 
-              <button
-                type="button"
-                onClick={() => handleMobileAction(onOpenContactModal)}
-                className="min-h-[44px] rounded-lg px-3 py-2 text-left text-sm font-medium text-[#57534E] transition-colors hover:bg-white hover:text-[#18181B] cursor-pointer"
-              >
-                {t.contact}
-              </button>
-
               <div className="pt-2 sm:hidden">
                 <button
                   type="button"
-                  onClick={() => handleMobileAction(onOpenComposer)}
-                  className="min-h-[46px] w-full rounded-md bg-[#18181B] px-4 py-2.5 text-center text-xs font-medium tracking-[0.02em] text-[#FAF8F4] transition-colors hover:bg-[#8A6B3F] cursor-pointer"
+                  onClick={() => handleMobileAction(onOpenContactModal)}
+                  className="min-h-[46px] w-full rounded-lg bg-[#18181B] px-4 py-2.5 text-center text-xs font-medium text-[#FAF8F4] transition-colors hover:bg-[#8A6B3F] cursor-pointer"
                 >
                   {t.cta}
                 </button>
