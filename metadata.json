@@ -1,0 +1,6 @@
+{
+  "name": "Maison Saint-Charles · Conciergerie Privée Monaco",
+  "description": "Conciergerie privée ultra-premium basée à Monaco : découvrez en un clic une proposition d'expérience sur mesure parmi Évasion, Art de vivre, Exception et Bien-être.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
