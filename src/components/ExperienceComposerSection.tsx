@@ -422,28 +422,22 @@ export function ExperienceComposerSection({
                               </div>
                             )}
 
-                            {/* Subtle bottom gradient bar with Teaser label + Play/Pause toggle */}
-                            <div className="absolute inset-x-0 bottom-0 flex items-center justify-between gap-3 bg-gradient-to-t from-[#18181B]/70 via-[#18181B]/25 to-transparent px-4 pt-10 pb-3.5">
-                              <span className="text-[11px] font-semibold tracking-[0.12em] uppercase text-[#FAF8F4]">
-                                {t.teaserBadge} · {activeCategory.name[language]}
-                              </span>
-
-                              {!failedTeaserVideos[activeCategory.id] && (
-                                <button
-                                  type="button"
-                                  onClick={handleToggleTeaserPlayback}
-                                  aria-label={isTeaserPlaying ? t.teaserPause : t.teaserPlay}
-                                  className="inline-flex min-h-[32px] items-center gap-1.5 rounded bg-white/95 px-3 py-1 text-xs font-medium text-[#18181B] shadow-xs transition-colors hover:bg-white cursor-pointer"
-                                >
-                                  {isTeaserPlaying ? (
-                                    <Pause className="h-3 w-3 text-[#8A6B3F]" aria-hidden="true" />
-                                  ) : (
-                                    <Play className="h-3 w-3 text-[#8A6B3F]" aria-hidden="true" />
-                                  )}
-                                  <span>{isTeaserPlaying ? t.teaserPause : t.teaserPlay}</span>
-                                </button>
-                              )}
-                            </div>
+                            {/* Discreet corner Play/Pause toggle with zero bottom title overlay */}
+                            {!failedTeaserVideos[activeCategory.id] && (
+                              <button
+                                type="button"
+                                onClick={handleToggleTeaserPlayback}
+                                aria-label={isTeaserPlaying ? t.teaserPause : t.teaserPlay}
+                                className="absolute right-3 bottom-3 inline-flex min-h-[32px] items-center gap-1.5 rounded-md border border-[#E6E1D8] bg-white/92 px-3 py-1 text-xs font-medium text-[#18181B] shadow-xs backdrop-blur-xs transition-colors hover:bg-white cursor-pointer"
+                              >
+                                {isTeaserPlaying ? (
+                                  <Pause className="h-3 w-3 text-[#8A6B3F]" aria-hidden="true" />
+                                ) : (
+                                  <Play className="h-3 w-3 text-[#8A6B3F]" aria-hidden="true" />
+                                )}
+                                <span>{isTeaserPlaying ? t.teaserPause : t.teaserPlay}</span>
+                              </button>
+                            )}
                           </div>
                         </div>
 
